@@ -7,14 +7,14 @@ li{margin:6px 0}a{color:#0093d0}@media (prefers-color-scheme:dark){a{color:#3fb3
 (function(){
 var totals={85:17,86:22,87:13,88:17,89:15,90:18,91:20,78:27,79:31,80:16,81:19,82:26,83:20,84:19,71:30,72:26,73:27,74:21,75:26,76:45,77:5,64:18,65:20,66:20,67:6,68:6,69:7,70:10,46:25,47:23,48:18,49:14,50:9,51:16,52:17,53:12,54:14,55:20,56:12,57:21,58:19,59:26,60:13,61:8,62:13,63:15};
 var groups=[["Batches 85–91",85,91],["Batches 78–84",78,84],["Batches 71–77",71,77],["Batches 64–70",64,70],["Batches 57–63",57,63],["Batches 50–56",50,56],["Batches 46–49",46,49]];
-var labs=[["new","New"],["inactive","Inactive"],["deleted","Deleted"],["active","Active"],["customer","Customer"],["na","FT/OOB/other"]];
+var labs=[["new","New"],["active","Active"],["inactive","Inactive"],["deleted","Deleted"],["customer","Customer"],["na","Other"]];var AS={watch:"active",call:"inactive"};
 function render(){
  var st={};try{st=JSON.parse(localStorage.getItem("leadstatus")||"{}")||{};}catch(e){}
- var rows=groups.map(function(g){var r={name:g[0],total:0,marked:0,star:0};labs.forEach(function(l){r[l[0]]=0});for(var b=g[1];b<=g[2];b++)r.total+=totals[b];
-  Object.keys(st).forEach(function(k){var m=/^b(\d+)-/.exec(k);if(!m)return;var b=+m[1];if(b<g[1]||b>g[2])return;var v=st[k];if(!Array.isArray(v))v=v?[v]:[];if(v.indexOf("star")!==-1)r.star++;v=v.filter(function(x){return x!=="star"});if(!v.length)return;r.marked++;v.forEach(function(x){if(x in r)r[x]++;});});return r;});
- var all={name:"All",total:0,marked:0,star:0};labs.forEach(function(l){all[l[0]]=0});rows.forEach(function(r){all.total+=r.total;all.marked+=r.marked;all.star+=r.star;labs.forEach(function(l){all[l[0]]+=r[l[0]]})});
- var h="<table><tr><th></th>"+labs.map(function(l){return"<th>"+l[1]+"</th>"}).join("")+"<th>Unmarked</th><th>*</th><th>Leads</th></tr>";
- rows.concat([all]).forEach(function(r){h+="<tr"+(r===all?' class="tot"':"")+"><td>"+r.name+"</td>"+labs.map(function(l){return"<td>"+r[l[0]]+"</td>"}).join("")+"<td>"+Math.max(0,r.total-r.marked)+"</td><td>"+r.star+"</td><td>"+r.total+"</td></tr>";});
+ var rows=groups.map(function(g){var r={name:g[0],total:0,marked:0,star:0,watch:0,call:0};labs.forEach(function(l){r[l[0]]=0});for(var b=g[1];b<=g[2];b++)r.total+=totals[b];
+  Object.keys(st).forEach(function(k){var m=/^b(\d+)-/.exec(k);if(!m)return;var b=+m[1];if(b<g[1]||b>g[2])return;var v=st[k];if(!Array.isArray(v))v=v?[v]:[];if(v.indexOf("star")!==-1)r.star++;if(v.indexOf("watch")!==-1)r.watch++;if(v.indexOf("call")!==-1)r.call++;v=v.filter(function(x){return x!=="star"}).map(function(x){return AS[x]||x}).filter(function(x,i,a){return a.indexOf(x)===i});if(!v.length)return;r.marked++;v.forEach(function(x){if(x in r)r[x]++;});});return r;});
+ var all={name:"All",total:0,marked:0,star:0,watch:0,call:0};labs.forEach(function(l){all[l[0]]=0});rows.forEach(function(r){all.total+=r.total;all.marked+=r.marked;all.star+=r.star;all.watch+=r.watch;all.call+=r.call;labs.forEach(function(l){all[l[0]]+=r[l[0]]})});
+ var h="<table><tr><th></th>"+labs.map(function(l){return"<th>"+l[1]+"</th>"}).join("")+"<th>Unmarked</th><th>Watch</th><th>Call</th><th>Attention</th><th>Leads</th></tr>";
+ rows.concat([all]).forEach(function(r){h+="<tr"+(r===all?' class="tot"':"")+"><td>"+r.name+"</td>"+labs.map(function(l){return"<td>"+r[l[0]]+"</td>"}).join("")+"<td>"+Math.max(0,r.total-r.marked)+"</td><td>"+r.watch+"</td><td>"+r.call+"</td><td>"+r.star+"</td><td>"+r.total+"</td></tr>";});
  document.getElementById("tallybody").innerHTML='<div style="overflow-x:auto">'+h+"</table></div>";
 }
 render();addEventListener("storage",render);addEventListener("focus",render);addEventListener("pageshow",render);
