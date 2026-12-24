@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="phcss">.phone .pn{display:block}.phone .pl{font:500 11px var(--body,system-ui);color:var(--muted,#667);margin-left:6px}.phone .psrc{display:block;font:12px var(--body,system-ui);color:var(--muted,#667);margin-top:2px}.phone .psrc a{color:var(--accent,#0093d0)}
+fieldset.tags.tags { max-width: 330px; grid-template-columns: repeat(3, max-content); gap: 6px 14px; }
+.tg span { white-space: nowrap; }
+@media (min-width: 721px) { .leads > .lead { grid-template-columns: 290px minmax(0, 1fr) minmax(0, 1.2fr); } }
+.tg .ic { vertical-align: -3px; }
+.tg.watch { --c: var(--st-active); --chk: #0b2a3c; }
+.tg.call { --c: var(--st-inactive); }
+.tg.star .ic { color: #f59e0b; }
+.tg.watch .ic { color: var(--st-active); }
+.tg.call .ic { color: var(--ink-2); }
+.tc.mk .ic { vertical-align: -3px; }
+.tc.mk.watch .ic { color: var(--st-active); }
+.tc.mk.star .ic { color: #f59e0b; }
+.tc.mk i { display: none; }
+.tg .ic, .tc.mk .ic { font-size: 15px; line-height: 1; vertical-align: 0; font-family: 'Segoe UI Symbol', 'DejaVu Sans', system-ui, sans-serif; }
+@media (max-width: 420px) { fieldset.tags.tags { grid-template-columns: repeat(3, minmax(0, max-content)); gap: 6px 10px; } .tg { font-size: 12px; } }
+</style><style id="notecss">.lead .note{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin-top:2px}.lead .note[hidden]{display:none}.lead .note label{font-size:12px;font-weight:600;color:var(--star,#c28a00)}.lead .note textarea{font:inherit;font-size:14px;line-height:1.4;width:100%;box-sizing:border-box;min-height:44px;resize:vertical;padding:7px 9px;border:1px solid color-mix(in srgb,#f59e0b 55%,transparent);border-radius:8px;background:color-mix(in srgb,#f59e0b 7%,Canvas);color:inherit}.lead .note .ns{font-size:11px;opacity:.6;min-height:1em}</style><style id="dbcss">h1 .dbbox,h2 .dbbox{vertical-align:middle;margin-left:10px;font-size:14px;letter-spacing:0;text-transform:none}.dbbox{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--body,system-ui);padding:3px 10px;border:1px solid color-mix(in srgb,#0093d0 45%,transparent);border-radius:99px;cursor:pointer;white-space:nowrap}.dbbox input{accent-color:#0093d0;width:16px;height:16px;margin:0}.dbbox.on{background:#0093d0;color:#fff;border-color:#0093d0}</style></head><body>
+<style>.topnav a{color:var(--accent)}</style><nav class="topnav" style="max-width:2040px;margin:12px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:18px;font:500 14px system-ui,sans-serif"><a href="index.html">Home</a><a href="datacenter.html">All data center groups</a><a href="batches-99-105.html">Batches 99–105</a><a href="batches-85-91.html">Batches 85–91</a><a href="batches-92-98.html">Batches 92–98</a><a href="batches-78-84.html">Batches 78–84</a><a href="batches-71-77.html">Batches 71–77</a><a href="batches-64-70.html">Batches 64–70</a><a href="batches-57-63.html">Batches 57–63</a><a href="batches-50-56.html">Batches 50–56</a><a href="batches-46-49.html">Batches 46–49</a><a href="map.html">Map</a></nav>
+<title>Batches 99–105</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a working call sheet. Sticky toolbar, one section per batch, one row per lead with copy on the right. */
+:root {
+  --bg: #f3f6f8; --surface: #ffffff; --ink: #16202a; --ink-2: #4a5866; --line: #d6dfe6;
+  --accent: #0093d0; --accent-ink: #ffffff; --accent-soft: #e0f2fa;
+  --ltl: #5b6b84; --ltl-soft: #e6eaf1; --warn: #8a5a00; --warn-soft: #fbf1dc; --star: #c28a00;
+  --st-new: #2e9e50; --st-active: #22d3ff; --st-inactive: #8b938f; --st-deleted: #d2443a; --st-customer: #39ff7a;
+  --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1419; --surface: #172028; --ink: #e4ecf2; --ink-2: #a0b0bd; --line: #2a3640;
+  --accent: #3fb3e6; --accent-ink: #03202d; --accent-soft: #12303f;
+  --ltl: #a9b6cc; --ltl-soft: #242c38; --warn: #f0c46a; --warn-soft: #33290f; --star: #f2c14e; --st-new: #3fb766; --st-active: #22d3ff; --st-inactive: #7d8682; --st-deleted: #e5584d; --st-customer: #39ff7a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1419; --surface: #172028; --ink: #e4ecf2; --ink-2: #a0b0bd; --line: #2a3640;
+  --accent: #3fb3e6; --accent-ink: #03202d; --accent-soft: #12303f;
+  --ltl: #a9b6cc; --ltl-soft: #242c38; --warn: #f0c46a; --warn-soft: #33290f; --star: #f2c14e; --st-new: #3fb766; --st-active: #22d3ff; --st-inactive: #7d8682; --st-deleted: #e5584d; --st-customer: #39ff7a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 2000px; margin: 0 auto; }
+.top { padding-block: 28px 8px; display: grid; gap: 6px; }
+.top h1 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 38px); letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.top p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 12px; border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.bar input[type=search] { flex: 1 1 220px; min-width: 0; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.bar input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seglbl { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.jump { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.jump a { font: 600 14px var(--display); color: var(--accent); text-decoration: none; padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-variant-numeric: tabular-nums; }
+.batch { padding-block: 28px 8px; scroll-margin-top: 80px; }
+.bhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 16px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.btitle { display: grid; gap: 2px; min-width: 0; }
+.bnum { font: 600 12px var(--body); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+.bhead h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0; line-height: 1.15; text-wrap: balance; }
+.bmeta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.count { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 14px; }
+.status { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 99px; }
+.status.open { background: var(--warn-soft); color: var(--warn); }
+.status.done { background: var(--accent-soft); color: var(--accent); }
+.intro { color: var(--ink-2); max-width: 75ch; margin: 12px 0 6px; }
+.flag { background: var(--warn-soft); color: var(--ink); border-radius: 6px; padding: 8px 12px; margin: 8px 0 4px; font-size: 14px; max-width: 90ch; }
+.lbl { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin-right: 4px; }
+.flag .lbl { color: var(--warn); }
+.leads { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; }
+.nameline { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nameline .name { min-width: 0; }
+.nameline button.copy { padding: 4px 10px; font-size: 12px; flex: none; }
+.addr, .phone { padding-left: 0; }
+.lead { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px 24px; padding: 14px 4px; border-bottom: 1px solid var(--line); align-items: start; }
+.lead[hidden] { display: none !important; }
+.who, .what { min-width: 0; display: grid; gap: 3px; }
+.name { font-weight: 600; font-size: 16px; color: var(--ink); text-decoration: none; }
+.name:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.ext { font-size: 12px; color: var(--accent); margin-left: 4px; }
+.star { color: var(--star); margin-right: 5px; }
+.addr { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.phone { font-family: var(--mono); font-size: 13px; }
+.muted { color: var(--ink-2); font-family: var(--body); font-size: 13px; }
+.modes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pill { font: 700 12px var(--display); letter-spacing: .06em; padding: 2px 8px; border-radius: 4px; }
+.pill.ftl { background: var(--accent); color: var(--accent-ink); }
+.pill.both { background: var(--accent-soft); color: var(--accent); }
+.pill.ltl { background: var(--ltl-soft); color: var(--ltl); }
+.pill.fleet { background: var(--warn-soft); color: var(--warn); text-decoration: none; }
+.pill.deal { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); text-decoration: none; }
+.equip { font-size: 13px; color: var(--ink-2); }
+.commodity { margin: 0; }
+.near { margin: 0; font-size: 13px; color: var(--ink-2); }
+.near b { color: var(--ink); font-weight: 700; }
+.multi { display: inline-block; font: 700 11px var(--body); text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 4px; background: var(--warn-soft); color: var(--warn); margin-right: 4px; }
+button.copy, button.copy-batch { font: 600 13px var(--body); cursor: pointer; border-radius: 6px; padding: 8px 14px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); white-space: nowrap; }
+button.copy:hover, button.copy-batch:hover { background: var(--accent-soft); }
+button.copied { background: var(--accent) !important; color: var(--accent-ink) !important; }
+.empty { color: var(--ink-2); padding: 24px 4px; }
+.foot { color: var(--ink-2); font-size: 13px; margin-top: 32px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px; font-size: 14px; z-index: 20; }
+@media (max-width: 720px) {
+  .lead { grid-template-columns: minmax(0, 1fr); }
+  .tags { max-width: 240px; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tags { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; align-self: start; }
+.tg { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; user-select: none; }
+.tg input { appearance: none; -webkit-appearance: none; margin: 0; width: 18px; height: 18px; flex: none; border: 1.5px solid var(--ink-2); border-radius: 4px; background: var(--surface); cursor: pointer; display: grid; place-content: center; }
+.tg input::after { content: ""; width: 5px; height: 9px; border: solid var(--chk, #fff); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); opacity: 0; }
+.tg input:checked::after { opacity: 1; }
+.tg input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tg.new { --c: var(--st-new); } .tg.active { --c: var(--st-active); --chk: #0b2a3c; } .tg.inactive { --c: var(--st-inactive); } .tg.deleted { --c: var(--st-deleted); } .tg.customer { --c: var(--st-customer); --chk: #0f3a1c; } .tg.na { --c: #000; --chk: #fff; } .tg.na input:checked { border-color: var(--ink-2); } .tg.star { --c: #f59e0b; --chk: #3a2600; } .tg.star span { font-weight: 600; white-space: nowrap; }
+.tg input:checked { background: var(--c); border-color: var(--c); }
+.tally { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+.tc { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.tc b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.tc i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.tc.new { --c: var(--st-new); } .tc.active { --c: var(--st-active); } .tc.inactive { --c: var(--st-inactive); } .tc.deleted { --c: var(--st-deleted); } .tc.customer { --c: var(--st-customer); } .tc.na { --c: #000; } .tc.na i { box-shadow: 0 0 0 1px var(--ink-2); } .tc.star { --c: #f59e0b; }
+.allbox { margin-top: 10px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.allbox .tally { margin-top: 4px; font-size: 14px; }
+.bulk { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 10px; }
+.bulk button { padding: 6px 12px; }
+.bulk button:disabled { opacity: .45; cursor: not-allowed; }
+.bulk button:disabled:hover { background: var(--surface); }
+.bulkhint { font-size: 12px; color: var(--ink-2); }
+.sync { margin: 6px 0 0; font-size: 12px; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Batches 99–105 <label class="dbbox" title="Tick once this lead sheet is copied into your database"><input type="checkbox" class="dbchk" data-b="99-105"><span>In my database</span></label></h1>
+    <p>28 FTL-leaning leads across Batches 99 to 105, sorted by evidence: Tier A (documented data center plant, new plant or announced deal) first, then Tier B (data center or grid product line, trade show exhibitor or grid supplier directory). Every lead ships long haul from a plant or warehouse, and each one shows a published contact or email where the company or a directory lists one. Click a company name to search it with its address in a new tab. Copy puts company, phone, address and commodity in four side-by-side cells, ready to paste into Excel as plain text, with the company name as a clickable link to the same Google search.</p>
+    <div class="allbox"><span class="seglbl">Batches 99 to 105 totals</span><div class="tally" id="tally-all"><span class="tc new"><i aria-hidden="true"></i>New <b data-k="new">0</b></span><span class="tc active"><i aria-hidden="true"></i>Active <b data-k="active">0</b></span><span class="tc inactive"><i aria-hidden="true"></i>Inactive <b data-k="inactive">0</b></span><span class="tc deleted"><i aria-hidden="true"></i>Deleted <b data-k="deleted">0</b></span><span class="tc customer"><i aria-hidden="true"></i>Customer <b data-k="customer">0</b></span><span class="tc na"><i aria-hidden="true"></i>Other <b data-k="na">0</b></span><span class="tc none">Unmarked <b data-k="none">0</b></span><span class="tc mk watch" title="Watch list"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> Watch <b data-k="watch">0</b></span><span class="tc mk call" title="Call list"><span class="ic" aria-hidden="true">&#9742;&#65038;</span> Call <b data-k="call">0</b></span><span class="tc mk star" title="Attention"><span class="ic" aria-hidden="true">&#9873;&#65038;</span> <b data-k="star">0</b></span></div>
+      <div class="bulk">
+        <button type="button" class="copy-batch" id="copy-customer" data-kind="customer">Copy all customers</button>
+        <button type="button" class="copy-batch" id="copy-deleted" data-kind="deleted">Copy all deleted</button><button type="button" class="copy-batch" id="copy-watch" data-kind="watch">Copy watch list</button><button type="button" class="copy-batch" id="copy-call" data-kind="call">Copy call list</button>
+        <span class="bulkhint" id="bulkhint"></span>
+      </div>
+      <p class="sync" id="sync"></p></div>
+  </header>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Filter by company, city, state or commodity" aria-label="Filter leads"><select id="show" aria-label="Show which leads" style="font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"><option value="">All leads</option><option value="none">Unmarked only</option><option value="watch">Watch list only</option><option value="call">Call list only</option><option value="star">Attention only</option></select>
+    <nav class="jump" aria-label="Jump to batch"><span class="seglbl">Batch</span><a href="#batch-105">105</a><a href="#batch-104">104</a><a href="#batch-103">103</a><a href="#batch-102">102</a><a href="#batch-101">101</a><a href="#batch-100">100</a><a href="#batch-99">99</a></nav>
+  </div>
+
+  
+  <section class="batch" id="batch-105">
+    <header class="bhead">
+      <div class="btitle">
+        <span class="bnum">Batch 105</span>
+        <h2>pumps, tanks, piping and wire products for data center plants</h2>
+      </div>
+      <div class="bmeta">
+        <span class="status open">Open</span>
+        <span class="count">5 leads</span>
+        <button type="button" class="copy-batch" id="copybatch-105" data-batch="105">Copy batch</button>
+      </div>
+    </header>
+    <div class="tally" aria-label="Batch 105 status totals"><span class="tc new"><i aria-hidden="true"></i>New <b data-k="new">0</b></span><span class="tc active"><i aria-hidden="true"></i>Active <b data-k="active">0</b></span><span class="tc inactive"><i aria-hidden="true"></i>Inactive <b data-k="inactive">0</b></span><span class="tc deleted"><i aria-hidden="true"></i>Deleted <b data-k="deleted">0</b></span><span class="tc customer"><i aria-hidden="true"></i>Customer <b data-k="customer">0</b></span><span class="tc na"><i aria-hidden="true"></i>Other <b data-k="na">0</b></span><span class="tc none">Unmarked <b data-k="none">0</b></span><span class="tc mk watch" title="Watch list"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> Watch <b data-k="watch">0</b></span><span class="tc mk call" title="Call list"><span class="ic" aria-hidden="true">&#9742;&#65038;</span> Call <b data-k="call">0</b></span><span class="tc mk star" title="Attention"><span class="ic" aria-hidden="true">&#9873;&#65038;</span> <b data-k="star">0</b></span></div>
+    <p class="intro">Pump, expansion tank, flexible piping and wire form makers that exhibited at Data Center World. Each company name links to a Google search of the name and address.</p>
+    <p class="flag"><span class="lbl">Load notes</span> Amtrol belongs to Worthington Enterprises, so check TQL ownership first. Marlin Steel had no main line in a directory, so only its address is listed.</p>
+    <ul class="leads">
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Amtrol, Inc.&quot;, &quot;p&quot;: &quot;(401) 884-6300&quot;, &quot;a&quot;: &quot;1400 Division Rd., West Warwick, RI 02893&quot;, &quot;c&quot;: &quot;FTL (van): expansion tanks, pressure tanks and air separators for chilled and hot water loops&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Amtrol%2C+Inc.+1400+Division+Rd.%2C+West+Warwick%2C+RI+02893&quot;}" data-search="amtrol, inc. 1400 division rd., west warwick, ri 02893 ftl (van): expansion tanks, pressure tanks and air separators for chilled and hot water loops trade show exhibitor check tql ownership tier b " data-mode="ftl">
+        <fieldset class="tags" data-key="b105-amtrol-inc"><legend class="sr">Status of Amtrol, Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b105-0" aria-label="Copy Amtrol, Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Amtrol%2C+Inc.+1400+Division+Rd.%2C+West+Warwick%2C+RI+02893" target="_blank" rel="noopener">Amtrol, Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">1400 Division Rd., West Warwick, RI 02893</div>
+          <div class="phone"><span class="pn">(401) 884-6300</span><span class="psrc">Phone source: <a href="https://www.arcat.com/company/amtrol-inc-30497" target="_blank" rel="noopener">ARCAT company listing ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">van</span><span class="equip">Trade show exhibitor</span><span class="equip">Check TQL ownership</span></div>
+          <p class="commodity">expansion tanks, pressure tanks and air separators for chilled and hot water loops</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;GRI Pumps (Gorman-Rupp Industries)&quot;, &quot;p&quot;: &quot;(419) 886-3001&quot;, &quot;a&quot;: &quot;180 Hines Ave., Bellville, OH 44813&quot;, &quot;c&quot;: &quot;FTL or LTL (van): OEM and custom pumps for cooling and fluid handling systems&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=GRI+Pumps+%28Gorman-Rupp+Industries%29+180+Hines+Ave.%2C+Bellville%2C+OH+44813&quot;}" data-search="gri pumps (gorman-rupp industries) 180 hines ave., bellville, oh 44813 ftl or ltl (van): oem and custom pumps for cooling and fluid handling systems trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b105-gri-pumps-gorman-rupp-industries"><legend class="sr">Status of GRI Pumps (Gorman-Rupp Industries)</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b105-1" aria-label="Copy GRI Pumps (Gorman-Rupp Industries)">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=GRI+Pumps+%28Gorman-Rupp+Industries%29+180+Hines+Ave.%2C+Bellville%2C+OH+44813" target="_blank" rel="noopener">GRI Pumps (Gorman-Rupp Industries)<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">180 Hines Ave., Bellville, OH 44813</div>
+          <div class="phone"><span class="pn">(419) 886-3001</span><span class="psrc">Phone source: <a href="https://directory.designnews.com/gri-pumps-comp227897.html" target="_blank" rel="noopener">Design News directory ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">OEM and custom pumps for cooling and fluid handling systems</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Flex-Hose Co., Inc.&quot;, &quot;p&quot;: &quot;(315) 437-1611&quot;, &quot;a&quot;: &quot;6801 Crossbow Dr., East Syracuse, NY 13057&quot;, &quot;c&quot;: &quot;FTL or LTL (van): flexible pipe loops, expansion joints and connectors for chilled water and fire piping&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Flex-Hose+Co.%2C+Inc.+6801+Crossbow+Dr.%2C+East+Syracuse%2C+NY+13057&quot;}" data-search="flex-hose co., inc. 6801 crossbow dr., east syracuse, ny 13057 ftl or ltl (van): flexible pipe loops, expansion joints and connectors for chilled water and fire piping trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b105-flex-hose-co-inc"><legend class="sr">Status of Flex-Hose Co., Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b105-2" aria-label="Copy Flex-Hose Co., Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Flex-Hose+Co.%2C+Inc.+6801+Crossbow+Dr.%2C+East+Syracuse%2C+NY+13057" target="_blank" rel="noopener">Flex-Hose Co., Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">6801 Crossbow Dr., East Syracuse, NY 13057</div>
+          <div class="phone"><span class="pn">(315) 437-1611</span><span class="psrc">Phone source: <a href="https://www.arcat.com/company/flex-hose-co-inc-49847" target="_blank" rel="noopener">ARCAT company listing ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">flexible pipe loops, expansion joints and connectors for chilled water and fire piping</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Omega Flex, Inc.&quot;, &quot;p&quot;: &quot;(610) 524-7272&quot;, &quot;a&quot;: &quot;451 Creamery Way, Exton, PA 19341&quot;, &quot;c&quot;: &quot;FTL or LTL (van): flexible metal hose, vibration absorbers and corrugated stainless steel gas tubing&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Omega+Flex%2C+Inc.+451+Creamery+Way%2C+Exton%2C+PA+19341&quot;}" data-search="omega flex, inc. 451 creamery way, exton, pa 19341 ftl or ltl (van): flexible metal hose, vibration absorbers and corrugated stainless steel gas tubing trade show exhibitor tier b amanda hitz, amanda.hitz@omegaflex.com; sales@omegaflex.net (achr news directory)" data-mode="both">
+        <fieldset class="tags" data-key="b105-omega-flex-inc"><legend class="sr">Status of Omega Flex, Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b105-3" aria-label="Copy Omega Flex, Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Omega+Flex%2C+Inc.+451+Creamery+Way%2C+Exton%2C+PA+19341" target="_blank" rel="noopener">Omega Flex, Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">451 Creamery Way, Exton, PA 19341</div>
+          <div class="phone"><span class="pn">(610) 524-7272</span><span class="psrc">Phone source: <a href="https://www.achrnews.com/directories/2937-hvacr-directory/listing/10776-omega-flex-inc" target="_blank" rel="noopener">ACHR News HVACR directory ↗</a></span><span class="psrc">Contact: Amanda Hitz, amanda.hitz@omegaflex.com; sales@omegaflex.net (ACHR News directory)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">flexible metal hose, vibration absorbers and corrugated stainless steel gas tubing</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Marlin Steel Wire Products LLC&quot;, &quot;p&quot;: &quot;&quot;, &quot;a&quot;: &quot;2648 Merchant Dr., Baltimore, MD 21230&quot;, &quot;c&quot;: &quot;FTL or LTL (van): custom wire baskets, racks and formed wire and sheet metal parts&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Marlin+Steel+Wire+Products+LLC+2648+Merchant+Dr.%2C+Baltimore%2C+MD+21230&quot;}" data-search="marlin steel wire products llc 2648 merchant dr., baltimore, md 21230 ftl or ltl (van): custom wire baskets, racks and formed wire and sheet metal parts trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b105-marlin-steel-wire-products-llc"><legend class="sr">Status of Marlin Steel Wire Products LLC</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b105-4" aria-label="Copy Marlin Steel Wire Products LLC">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Marlin+Steel+Wire+Products+LLC+2648+Merchant+Dr.%2C+Baltimore%2C+MD+21230" target="_blank" rel="noopener">Marlin Steel Wire Products LLC<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">2648 Merchant Dr., Baltimore, MD 21230</div>
+          <div class="phone"><span class="pn muted">No main line found</span><span class="psrc">Address source: <a href="https://directory.yext.com/en/marlin-steel-1974901988" target="_blank" rel="noopener">Yext business listing (address only) ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">custom wire baskets, racks and formed wire and sheet metal parts</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+<section class="batch" id="batch-104">
+    <header class="bhead">
+      <div class="btitle">
+        <span class="bnum">Batch 104</span>
+        <h2>data center cooling makers</h2>
+      </div>
+      <div class="bmeta">
+        <span class="status open">Open</span>
+        <span class="count">4 leads</span>
+        <button type="button" class="copy-batch" id="copybatch-104" data-batch="104">Copy batch</button>
+      </div>
+    </header>
+    <div class="tally" aria-label="Batch 104 status totals"><span class="tc new"><i aria-hidden="true"></i>New <b data-k="new">0</b></span><span class="tc active"><i aria-hidden="true"></i>Active <b data-k="active">0</b></span><span class="tc inactive"><i aria-hidden="true"></i>Inactive <b data-k="inactive">0</b></span><span class="tc deleted"><i aria-hidden="true"></i>Deleted <b data-k="deleted">0</b></span><span class="tc customer"><i aria-hidden="true"></i>Customer <b data-k="customer">0</b></span><span class="tc na"><i aria-hidden="true"></i>Other <b data-k="na">0</b></span><span class="tc none">Unmarked <b data-k="none">0</b></span><span class="tc mk watch" title="Watch list"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> Watch <b data-k="watch">0</b></span><span class="tc mk call" title="Call list"><span class="ic" aria-hidden="true">&#9742;&#65038;</span> Call <b data-k="call">0</b></span><span class="tc mk star" title="Attention"><span class="ic" aria-hidden="true">&#9873;&#65038;</span> <b data-k="star">0</b></span></div>
+    <p class="intro">Cooling tower, heat exchanger, airflow and hydronic valve makers that exhibited at Data Center World. Each company name links to a Google search of the name and address.</p>
+    <p class="flag"><span class="lbl">Load notes</span> Cooling towers and large heat exchangers move on flatbeds and step decks; dampers and valves are van freight.</p>
+    <ul class="leads">
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;International Cooling Tower&quot;, &quot;p&quot;: &quot;(832) 780-6900&quot;, &quot;a&quot;: &quot;4400 Highway 225, Ste. 110, Deer Park, TX&quot;, &quot;c&quot;: &quot;FTL (flatbed, step deck (oversize)): field-erected and factory-assembled cooling towers and parts&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=International+Cooling+Tower+4400+Highway+225%2C+Ste.+110%2C+Deer+Park%2C+TX&quot;}" data-search="international cooling tower 4400 highway 225, ste. 110, deer park, tx ftl (flatbed, step deck (oversize)): field-erected and factory-assembled cooling towers and parts trade show exhibitor tier b " data-mode="ftl">
+        <fieldset class="tags" data-key="b104-international-cooling-tower"><legend class="sr">Status of International Cooling Tower</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b104-0" aria-label="Copy International Cooling Tower">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=International+Cooling+Tower+4400+Highway+225%2C+Ste.+110%2C+Deer+Park%2C+TX" target="_blank" rel="noopener">International Cooling Tower<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">4400 Highway 225, Ste. 110, Deer Park, TX</div>
+          <div class="phone"><span class="pn">(832) 780-6900</span><span class="psrc">Phone source: <a href="https://www.bicmagazine.com/resources/supplier-news/international-cooling-tower-moves-into-new-building/" target="_blank" rel="noopener">BIC Magazine supplier news ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">flatbed, step deck (oversize)</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">field-erected and factory-assembled cooling towers and parts</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;API Heat Transfer&quot;, &quot;p&quot;: &quot;(716) 684-6700&quot;, &quot;a&quot;: &quot;2777 Walden Ave., Buffalo, NY 14225&quot;, &quot;c&quot;: &quot;FTL (flatbed, step deck): shell-and-tube, plate and air-cooled heat exchangers and thermal systems&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=API+Heat+Transfer+2777+Walden+Ave.%2C+Buffalo%2C+NY+14225&quot;}" data-search="api heat transfer 2777 walden ave., buffalo, ny 14225 ftl (flatbed, step deck): shell-and-tube, plate and air-cooled heat exchangers and thermal systems trade show exhibitor tier b " data-mode="ftl">
+        <fieldset class="tags" data-key="b104-api-heat-transfer"><legend class="sr">Status of API Heat Transfer</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b104-1" aria-label="Copy API Heat Transfer">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=API+Heat+Transfer+2777+Walden+Ave.%2C+Buffalo%2C+NY+14225" target="_blank" rel="noopener">API Heat Transfer<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">2777 Walden Ave., Buffalo, NY 14225</div>
+          <div class="phone"><span class="pn">(716) 684-6700</span><span class="psrc">Phone source: <a href="https://aecinfo.com/api-heat-transfer/company.html" target="_blank" rel="noopener">AEC Info company listing ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">flatbed, step deck</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">shell-and-tube, plate and air-cooled heat exchangers and thermal systems</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Metropolitan Air Technology&quot;, &quot;p&quot;: &quot;(708) 552-4000&quot;, &quot;a&quot;: &quot;6235 S. Oak Park Ave., Chicago, IL 60638&quot;, &quot;c&quot;: &quot;FTL or LTL (van): airflow measuring and control dampers, louvers and controls&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Metropolitan+Air+Technology+6235+S.+Oak+Park+Ave.%2C+Chicago%2C+IL+60638&quot;}" data-search="metropolitan air technology 6235 s. oak park ave., chicago, il 60638 ftl or ltl (van): airflow measuring and control dampers, louvers and controls trade show exhibitor tier b mike blaha, vp manufacturing and operations, mb@metairtech.com (achr news directory)" data-mode="both">
+        <fieldset class="tags" data-key="b104-metropolitan-air-technology"><legend class="sr">Status of Metropolitan Air Technology</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b104-2" aria-label="Copy Metropolitan Air Technology">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Metropolitan+Air+Technology+6235+S.+Oak+Park+Ave.%2C+Chicago%2C+IL+60638" target="_blank" rel="noopener">Metropolitan Air Technology<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">6235 S. Oak Park Ave., Chicago, IL 60638</div>
+          <div class="phone"><span class="pn">(708) 552-4000</span><span class="psrc">Phone source: <a href="https://www.hpac.com/directory/insulation-sealants-pipes-ducts-etc/regulators/company/21117052/metropolitan-air-techonology" target="_blank" rel="noopener">HPAC Engineering directory ↗</a></span><span class="psrc">Contact: Mike Blaha, VP Manufacturing and Operations, mb@metairtech.com (ACHR News directory)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">airflow measuring and control dampers, louvers and controls</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Flow Control Industries, Inc.&quot;, &quot;p&quot;: &quot;(425) 483-1297&quot;, &quot;a&quot;: &quot;14241 NE 200th St., Unit A, Woodinville, WA 98072&quot;, &quot;c&quot;: &quot;FTL or LTL (van): pressure-independent flow control valves for chilled water and hydronic systems&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Flow+Control+Industries%2C+Inc.+14241+NE+200th+St.%2C+Unit+A%2C+Woodinville%2C+WA+98072&quot;}" data-search="flow control industries, inc. 14241 ne 200th st., unit a, woodinville, wa 98072 ftl or ltl (van): pressure-independent flow control valves for chilled water and hydronic systems trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b104-flow-control-industries-inc"><legend class="sr">Status of Flow Control Industries, Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b104-3" aria-label="Copy Flow Control Industries, Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Flow+Control+Industries%2C+Inc.+14241+NE+200th+St.%2C+Unit+A%2C+Woodinville%2C+WA+98072" target="_blank" rel="noopener">Flow Control Industries, Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">14241 NE 200th St., Unit A, Woodinville, WA 98072</div>
+          <div class="phone"><span class="pn">(425) 483-1297</span><span class="psrc">Phone source: <a href="https://www.arcat.com/company/flow-control-industries-inc-47462" target="_blank" rel="noopener">ARCAT company listing ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">pressure-independent flow control valves for chilled water and hydronic systems</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+<section class="batch" id="batch-103">
+    <header class="bhead">
+      <div class="btitle">
+        <span class="bnum">Batch 103</span>
+        <h2>grid cable, bus bar and utility supply</h2>
+      </div>
+      <div class="bmeta">
+        <span class="status open">Open</span>
+        <span class="count">4 leads</span>
+        <button type="button" class="copy-batch" id="copybatch-103" data-batch="103">Copy batch</button>
+      </div>
+    </header>
+    <div class="tally" aria-label="Batch 103 status totals"><span class="tc new"><i aria-hidden="true"></i>New <b data-k="new">0</b></span><span class="tc active"><i aria-hidden="true"></i>Active <b data-k="active">0</b></span><span class="tc inactive"><i aria-hidden="true"></i>Inactive <b data-k="inactive">0</b></span><span class="tc deleted"><i aria-hidden="true"></i>Deleted <b data-k="deleted">0</b></span><span class="tc customer"><i aria-hidden="true"></i>Customer <b data-k="customer">0</b></span><span class="tc na"><i aria-hidden="true"></i>Other <b data-k="na">0</b></span><span class="tc none">Unmarked <b data-k="none">0</b></span><span class="tc mk watch" title="Watch list"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> Watch <b data-k="watch">0</b></span><span class="tc mk call" title="Call list"><span class="ic" aria-hidden="true">&#9742;&#65038;</span> Call <b data-k="call">0</b></span><span class="tc mk star" title="Attention"><span class="ic" aria-hidden="true">&#9873;&#65038;</span> <b data-k="star">0</b></span></div>
+    <p class="intro">Copper bus bar stock, building and utility wire, cable pulling compounds and a utility supply house that stocks co-op and municipal jobs. Each company name links to a Google search of the name and address.</p>
+    <p class="flag"><span class="lbl">Load notes</span> Farmers Copper belongs to the Wieland Group, so check TQL ownership first. GRESCO sells to utilities and contractors, not the public. Priority Wire lists only a P.O. box in the US and a toll-free line.</p>
+    <ul class="leads">
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Wieland Farmers Copper&quot;, &quot;p&quot;: &quot;(409) 765-9003&quot;, &quot;a&quot;: &quot;Texas City, TX 77591 (street not listed)&quot;, &quot;c&quot;: &quot;FTL or LTL (flatbed, van): copper, brass and aluminum bus bar, rod, plate and sheet for switchgear and power distribution builders&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Wieland+Farmers+Copper+Texas+City%2C+TX+77591+%28street+not+listed%29&quot;}" data-search="wieland farmers copper texas city, tx 77591 (street not listed) ftl or ltl (flatbed, van): copper, brass and aluminum bus bar, rod, plate and sheet for switchgear and power distribution builders trade show exhibitor check tql ownership tier b " data-mode="both">
+        <fieldset class="tags" data-key="b103-wieland-farmers-copper"><legend class="sr">Status of Wieland Farmers Copper</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b103-0" aria-label="Copy Wieland Farmers Copper">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Wieland+Farmers+Copper+Texas+City%2C+TX+77591+%28street+not+listed%29" target="_blank" rel="noopener">Wieland Farmers Copper<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">Texas City, TX 77591 (street not listed)</div>
+          <div class="phone"><span class="pn">(409) 765-9003</span><span class="psrc">Phone source: <a href="https://www.thomasnet.com/company/farmers-copper-ltd-63964/profile" target="_blank" rel="noopener">Thomasnet profile ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">flatbed, van</span><span class="equip">Trade show exhibitor</span><span class="equip">Check TQL ownership</span></div>
+          <p class="commodity">copper, brass and aluminum bus bar, rod, plate and sheet for switchgear and power distribution builders</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;GRESCO Utility Supply, Inc.&quot;, &quot;p&quot;: &quot;(478) 315-0860&quot;, &quot;a&quot;: &quot;6421 County Road 219, Wildwood, FL 34785&quot;, &quot;c&quot;: &quot;FTL or LTL (van, flatbed): utility distribution supplies (transformers, cable, hardware, tools) for co-ops, municipals and IOUs in the Southeast&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=GRESCO+Utility+Supply%2C+Inc.+6421+County+Road+219%2C+Wildwood%2C+FL+34785&quot;}" data-search="gresco utility supply, inc. 6421 county road 219, wildwood, fl 34785 ftl or ltl (van, flatbed): utility distribution supplies (transformers, cable, hardware, tools) for co-ops, municipals and ious in the southeast grid product trade show exhibitor tier b steve gramling, president and ceo (fmea listing)" data-mode="both">
+        <fieldset class="tags" data-key="b103-gresco-utility-supply-inc"><legend class="sr">Status of GRESCO Utility Supply, Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b103-1" aria-label="Copy GRESCO Utility Supply, Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=GRESCO+Utility+Supply%2C+Inc.+6421+County+Road+219%2C+Wildwood%2C+FL+34785" target="_blank" rel="noopener">GRESCO Utility Supply, Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">6421 County Road 219, Wildwood, FL 34785</div>
+          <div class="phone"><span class="pn">(478) 315-0860</span><span class="psrc">Phone source: <a href="https://www.flpublicpower.com/associate-membership/gresco-utility-supply-inc" target="_blank" rel="noopener">Florida Municipal Electric Association member listing ↗</a></span><span class="psrc">Contact: Steve Gramling, President and CEO (FMEA listing)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van, flatbed</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">utility distribution supplies (transformers, cable, hardware, tools) for co-ops, municipals and IOUs in the Southeast</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;American Polywater Corporation&quot;, &quot;p&quot;: &quot;(651) 430-2270&quot;, &quot;a&quot;: &quot;11222 60th St. N., Stillwater, MN 55082&quot;, &quot;c&quot;: &quot;FTL or LTL (van): cable pulling lubricants, duct sealants and cable cleaners in pails and drums&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=American+Polywater+Corporation+11222+60th+St.+N.%2C+Stillwater%2C+MN+55082&quot;}" data-search="american polywater corporation 11222 60th st. n., stillwater, mn 55082 ftl or ltl (van): cable pulling lubricants, duct sealants and cable cleaners in pails and drums grid product trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b103-american-polywater-corporation"><legend class="sr">Status of American Polywater Corporation</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b103-2" aria-label="Copy American Polywater Corporation">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=American+Polywater+Corporation+11222+60th+St.+N.%2C+Stillwater%2C+MN+55082" target="_blank" rel="noopener">American Polywater Corporation<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">11222 60th St. N., Stillwater, MN 55082</div>
+          <div class="phone"><span class="pn">(651) 430-2270</span><span class="psrc">Phone source: <a href="https://www.arcat.com/company/american-polywater-corporation-53165" target="_blank" rel="noopener">ARCAT company listing ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">cable pulling lubricants, duct sealants and cable cleaners in pails and drums</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Priority Wire &amp; Cable&quot;, &quot;p&quot;: &quot;(877) 611-5122&quot;, &quot;a&quot;: &quot;P.O. Box 398, North Little Rock, AR 72115&quot;, &quot;c&quot;: &quot;FTL or LTL (van, flatbed (cable reels)): building wire, armored, utility and data cable shipped from 14 US distribution centers&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Priority+Wire+%26+Cable+P.O.+Box+398%2C+North+Little+Rock%2C+AR+72115&quot;}" data-search="priority wire &amp; cable p.o. box 398, north little rock, ar 72115 ftl or ltl (van, flatbed (cable reels)): building wire, armored, utility and data cable shipped from 14 us distribution centers trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b103-priority-wire-cable"><legend class="sr">Status of Priority Wire &amp; Cable</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b103-3" aria-label="Copy Priority Wire &amp; Cable">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Priority+Wire+%26+Cable+P.O.+Box+398%2C+North+Little+Rock%2C+AR+72115" target="_blank" rel="noopener">Priority Wire &amp; Cable<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">P.O. Box 398, North Little Rock, AR 72115</div>
+          <div class="phone"><span class="pn">(877) 611-5122</span><span class="psrc">Phone source: <a href="https://www.electrofed.com/wp-content/uploads/2018/10/Priority-Wire-profile-EFC.pdf" target="_blank" rel="noopener">Electro-Federation Canada member profile ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van, flatbed (cable reels)</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">building wire, armored, utility and data cable shipped from 14 US distribution centers</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+<section class="batch" id="batch-102">
+    <header class="bhead">
+      <div class="btitle">
+        <span class="bnum">Batch 102</span>
+        <h2>pole and tower accessories for new lines</h2>
+      </div>
+      <div class="bmeta">
+        <span class="status open">Open</span>
+        <span class="count">3 leads</span>
+        <button type="button" class="copy-batch" id="copybatch-102" data-batch="102">Copy batch</button>
+      </div>
+    </header>
+    <div class="tally" aria-label="Batch 102 status totals"><span class="tc new"><i aria-hidden="true"></i>New <b data-k="new">0</b></span><span class="tc active"><i aria-hidden="true"></i>Active <b data-k="active">0</b></span><span class="tc inactive"><i aria-hidden="true"></i>Inactive <b data-k="inactive">0</b></span><span class="tc deleted"><i aria-hidden="true"></i>Deleted <b data-k="deleted">0</b></span><span class="tc customer"><i aria-hidden="true"></i>Customer <b data-k="customer">0</b></span><span class="tc na"><i aria-hidden="true"></i>Other <b data-k="na">0</b></span><span class="tc none">Unmarked <b data-k="none">0</b></span><span class="tc mk watch" title="Watch list"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> Watch <b data-k="watch">0</b></span><span class="tc mk call" title="Call list"><span class="ic" aria-hidden="true">&#9742;&#65038;</span> Call <b data-k="call">0</b></span><span class="tc mk star" title="Attention"><span class="ic" aria-hidden="true">&#9873;&#65038;</span> <b data-k="star">0</b></span></div>
+    <p class="intro">Smaller suppliers of the climbing hardware, pole backfill and hot line tools that ship with new transmission and distribution lines. Each company name links to a Google search of the name and address.</p>
+    <p class="flag"><span class="lbl">Load notes</span> All three come from the T&amp;D World buyer&#x27;s guide, a grid supplier directory, so these are Tier B. Expect partial loads unless a utility or contractor is stocking up.</p>
+    <ul class="leads">
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Winola Industrial Inc.&quot;, &quot;p&quot;: &quot;(570) 378-3808&quot;, &quot;a&quot;: &quot;5790 Mislevy Rd., Factoryville, PA 18419&quot;, &quot;c&quot;: &quot;FTL or LTL (flatbed): galvanized climbing ladders and accessories for steel and concrete transmission poles and towers&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Winola+Industrial+Inc.+5790+Mislevy+Rd.%2C+Factoryville%2C+PA+18419&quot;}" data-search="winola industrial inc. 5790 mislevy rd., factoryville, pa 18419 ftl or ltl (flatbed): galvanized climbing ladders and accessories for steel and concrete transmission poles and towers grid product tier b winola@epix.net (t&amp;d world listing)" data-mode="both">
+        <fieldset class="tags" data-key="b102-winola-industrial-inc"><legend class="sr">Status of Winola Industrial Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b102-0" aria-label="Copy Winola Industrial Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Winola+Industrial+Inc.+5790+Mislevy+Rd.%2C+Factoryville%2C+PA+18419" target="_blank" rel="noopener">Winola Industrial Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">5790 Mislevy Rd., Factoryville, PA 18419</div>
+          <div class="phone"><span class="pn">(570) 378-3808</span><span class="psrc">Phone source: <a href="https://www.tdworld.com/directory/structures/lattice-towers/company/21115926/winola-industrial-inc" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide ↗</a></span><span class="psrc">Contact: winola@epix.net (T&amp;D World listing)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">flatbed</span><span class="equip">Grid product</span></div>
+          <p class="commodity">galvanized climbing ladders and accessories for steel and concrete transmission poles and towers</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.tdworld.com/directory/structures/lattice-towers/company/21115926/winola-industrial-inc" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide listing (lattice towers) ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Polecrete Stabilizer&quot;, &quot;p&quot;: &quot;(314) 344-3330&quot;, &quot;a&quot;: &quot;13389 Lakefront Dr., Earth City, MO 63045&quot;, &quot;c&quot;: &quot;FTL or LTL (van): two-part polyurethane backfill for setting and straightening utility poles&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Polecrete+Stabilizer+13389+Lakefront+Dr.%2C+Earth+City%2C+MO+63045&quot;}" data-search="polecrete stabilizer 13389 lakefront dr., earth city, mo 63045 ftl or ltl (van): two-part polyurethane backfill for setting and straightening utility poles grid product tier b info@fsi.co (t&amp;d world listing)" data-mode="both">
+        <fieldset class="tags" data-key="b102-polecrete-stabilizer"><legend class="sr">Status of Polecrete Stabilizer</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b102-1" aria-label="Copy Polecrete Stabilizer">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Polecrete+Stabilizer+13389+Lakefront+Dr.%2C+Earth+City%2C+MO+63045" target="_blank" rel="noopener">Polecrete Stabilizer<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">13389 Lakefront Dr., Earth City, MO 63045</div>
+          <div class="phone"><span class="pn">(314) 344-3330</span><span class="psrc">Phone source: <a href="https://www.tdworld.com/directory/structures/foundations/company/55407843/polecrete-stabilizer" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide ↗</a></span><span class="psrc">Contact: info@fsi.co (T&amp;D World listing)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Grid product</span></div>
+          <p class="commodity">two-part polyurethane backfill for setting and straightening utility poles</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.tdworld.com/directory/structures/foundations/company/55407843/polecrete-stabilizer" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide listing (foundations, grid modernization) ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Hastings Fiber Glass Products Inc&quot;, &quot;p&quot;: &quot;(269) 945-9541&quot;, &quot;a&quot;: &quot;1301 W. Green St., Hastings, MI 49058&quot;, &quot;c&quot;: &quot;FTL or LTL (van): hot sticks, fiberglass hot line tools and grounding equipment for line crews&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Hastings+Fiber+Glass+Products+Inc+1301+W.+Green+St.%2C+Hastings%2C+MI+49058&quot;}" data-search="hastings fiber glass products inc 1301 w. green st., hastings, mi 49058 ftl or ltl (van): hot sticks, fiberglass hot line tools and grounding equipment for line crews grid product tier b " data-mode="both">
+        <fieldset class="tags" data-key="b102-hastings-fiber-glass-products-inc"><legend class="sr">Status of Hastings Fiber Glass Products Inc</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b102-2" aria-label="Copy Hastings Fiber Glass Products Inc">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Hastings+Fiber+Glass+Products+Inc+1301+W.+Green+St.%2C+Hastings%2C+MI+49058" target="_blank" rel="noopener">Hastings Fiber Glass Products Inc<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">1301 W. Green St., Hastings, MI 49058</div>
+          <div class="phone"><span class="pn">(269) 945-9541</span><span class="psrc">Phone source: <a href="https://www.tdworld.com/directory/tools/company/21115311/hastings-fiber-glass-products" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Grid product</span></div>
+          <p class="commodity">hot sticks, fiberglass hot line tools and grounding equipment for line crews</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.tdworld.com/directory/tools/company/21115311/hastings-fiber-glass-products" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide listing (tools) ↗</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+<section class="batch" id="batch-101">
+    <header class="bhead">
+      <div class="btitle">
+        <span class="bnum">Batch 101</span>
+        <h2>substation and line hardware makers</h2>
+      </div>
+      <div class="bmeta">
+        <span class="status open">Open</span>
+        <span class="count">6 leads</span>
+        <button type="button" class="copy-batch" id="copybatch-101" data-batch="101">Copy batch</button>
+      </div>
+    </header>
+    <div class="tally" aria-label="Batch 101 status totals"><span class="tc new"><i aria-hidden="true"></i>New <b data-k="new">0</b></span><span class="tc active"><i aria-hidden="true"></i>Active <b data-k="active">0</b></span><span class="tc inactive"><i aria-hidden="true"></i>Inactive <b data-k="inactive">0</b></span><span class="tc deleted"><i aria-hidden="true"></i>Deleted <b data-k="deleted">0</b></span><span class="tc customer"><i aria-hidden="true"></i>Customer <b data-k="customer">0</b></span><span class="tc na"><i aria-hidden="true"></i>Other <b data-k="na">0</b></span><span class="tc none">Unmarked <b data-k="none">0</b></span><span class="tc mk watch" title="Watch list"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> Watch <b data-k="watch">0</b></span><span class="tc mk call" title="Call list"><span class="ic" aria-hidden="true">&#9742;&#65038;</span> Call <b data-k="call">0</b></span><span class="tc mk star" title="Attention"><span class="ic" aria-hidden="true">&#9873;&#65038;</span> <b data-k="star">0</b></span></div>
+    <p class="intro">Switches, insulators, line hardware and metering equipment that go into the new substations and lines built to serve data center load. Strongest evidence is listed first. Each company name links to a Google search of the name and address.</p>
+    <p class="flag"><span class="lbl">Load notes</span> All six exhibited at DistribuTECH 2026. PPC Insulators and Ensto run US sales and stocking offices for plants abroad, so loads may start at a port or their warehouse.</p>
+    <ul class="leads">
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Southern States LLC&quot;, &quot;p&quot;: &quot;(770) 946-4562&quot;, &quot;a&quot;: &quot;30 Georgia Ave., Hampton, GA 30228&quot;, &quot;c&quot;: &quot;FTL (flatbed, step deck): high-voltage disconnect switches, circuit switchers and capacitor switching devices for substations&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Southern+States+LLC+30+Georgia+Ave.%2C+Hampton%2C+GA+30228&quot;}" data-search="southern states llc 30 georgia ave., hampton, ga 30228 ftl (flatbed, step deck): high-voltage disconnect switches, circuit switchers and capacitor switching devices for substations grid product trade show exhibitor tier b sales@southernstatesllc.com (t&amp;d world listing)" data-mode="ftl">
+        <fieldset class="tags" data-key="b101-southern-states-llc"><legend class="sr">Status of Southern States LLC</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b101-0" aria-label="Copy Southern States LLC">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Southern+States+LLC+30+Georgia+Ave.%2C+Hampton%2C+GA+30228" target="_blank" rel="noopener">Southern States LLC<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">30 Georgia Ave., Hampton, GA 30228</div>
+          <div class="phone"><span class="pn">(770) 946-4562</span><span class="psrc">Phone source: <a href="https://www.tdworld.com/directory/equipment/switches/company/21115997/southern-states-llc" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide ↗</a></span><span class="psrc">Contact: sales@southernstatesllc.com (T&amp;D World listing)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">flatbed, step deck</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">high-voltage disconnect switches, circuit switchers and capacitor switching devices for substations</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;PPC Insulators&quot;, &quot;p&quot;: &quot;(281) 257-8222&quot;, &quot;a&quot;: &quot;363 N. Sam Houston Pkwy. E., Ste. 700, Houston, TX 77060&quot;, &quot;c&quot;: &quot;FTL (van, flatbed): porcelain, hybrid and composite insulators for overhead lines and substations&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=PPC+Insulators+363+N.+Sam+Houston+Pkwy.+E.%2C+Ste.+700%2C+Houston%2C+TX+77060&quot;}" data-search="ppc insulators 363 n. sam houston pkwy. e., ste. 700, houston, tx 77060 ftl (van, flatbed): porcelain, hybrid and composite insulators for overhead lines and substations grid product importer trade show exhibitor tier b customerservice.usa@ppcinsulators.com (t&amp;d world listing)" data-mode="ftl">
+        <fieldset class="tags" data-key="b101-ppc-insulators"><legend class="sr">Status of PPC Insulators</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b101-1" aria-label="Copy PPC Insulators">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=PPC+Insulators+363+N.+Sam+Houston+Pkwy.+E.%2C+Ste.+700%2C+Houston%2C+TX+77060" target="_blank" rel="noopener">PPC Insulators<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">363 N. Sam Houston Pkwy. E., Ste. 700, Houston, TX 77060</div>
+          <div class="phone"><span class="pn">(281) 257-8222</span><span class="psrc">Phone source: <a href="https://www.tdworld.com/directory/hardware/insulators/company/21115189/ppc-insulators" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide ↗</a></span><span class="psrc">Contact: customerservice.usa@ppcinsulators.com (T&amp;D World listing)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">van, flatbed</span><span class="equip">Grid product</span><span class="equip">Importer</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">porcelain, hybrid and composite insulators for overhead lines and substations</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Lindsey Systems&quot;, &quot;p&quot;: &quot;(626) 969-3471&quot;, &quot;a&quot;: &quot;760 N. Georgia Ave., Azusa, CA 91702&quot;, &quot;c&quot;: &quot;FTL or LTL (flatbed): HV and EHV transmission line hardware, emergency restoration structures and line sensors&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Lindsey+Systems+760+N.+Georgia+Ave.%2C+Azusa%2C+CA+91702&quot;}" data-search="lindsey systems 760 n. georgia ave., azusa, ca 91702 ftl or ltl (flatbed): hv and ehv transmission line hardware, emergency restoration structures and line sensors grid product trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b101-lindsey-systems"><legend class="sr">Status of Lindsey Systems</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b101-2" aria-label="Copy Lindsey Systems">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Lindsey+Systems+760+N.+Georgia+Ave.%2C+Azusa%2C+CA+91702" target="_blank" rel="noopener">Lindsey Systems<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">760 N. Georgia Ave., Azusa, CA 91702</div>
+          <div class="phone"><span class="pn">(626) 969-3471</span><span class="psrc">Phone source: <a href="https://www.tdworld.com/directory/hardware/company/21115577/lindsey-systems" target="_blank" rel="noopener">T&amp;D World buyer&#x27;s guide ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">flatbed</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">HV and EHV transmission line hardware, emergency restoration structures and line sensors</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Phoenix Electric Corporation&quot;, &quot;p&quot;: &quot;(781) 821-0200&quot;, &quot;a&quot;: &quot;Massachusetts (street not listed)&quot;, &quot;c&quot;: &quot;FTL or LTL (flatbed): transmission and distribution products, including switches and controls&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Phoenix+Electric+Corporation+Massachusetts+%28street+not+listed%29&quot;}" data-search="phoenix electric corporation massachusetts (street not listed) ftl or ltl (flatbed): transmission and distribution products, including switches and controls grid product trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b101-phoenix-electric-corporation"><legend class="sr">Status of Phoenix Electric Corporation</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b101-3" aria-label="Copy Phoenix Electric Corporation">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Phoenix+Electric+Corporation+Massachusetts+%28street+not+listed%29" target="_blank" rel="noopener">Phoenix Electric Corporation<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">Massachusetts (street not listed)</div>
+          <div class="phone"><span class="pn">(781) 821-0200</span><span class="psrc">Phone source: <a href="https://www.newequipment.com/phoenix-electric-corporation-11561.html" target="_blank" rel="noopener">New Equipment Digest listing ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">flatbed</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">transmission and distribution products, including switches and controls</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Ensto USA&quot;, &quot;p&quot;: &quot;(404) 384-3183&quot;, &quot;a&quot;: &quot;5952 Peachtree Industrial Blvd., Ste. 13, Norcross, GA 30071&quot;, &quot;c&quot;: &quot;FTL or LTL (van): overhead line hardware, terminal blocks and enclosures for distribution networks&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Ensto+USA+5952+Peachtree+Industrial+Blvd.%2C+Ste.+13%2C+Norcross%2C+GA+30071&quot;}" data-search="ensto usa 5952 peachtree industrial blvd., ste. 13, norcross, ga 30071 ftl or ltl (van): overhead line hardware, terminal blocks and enclosures for distribution networks grid product importer trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b101-ensto-usa"><legend class="sr">Status of Ensto USA</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b101-4" aria-label="Copy Ensto USA">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Ensto+USA+5952+Peachtree+Industrial+Blvd.%2C+Ste.+13%2C+Norcross%2C+GA+30071" target="_blank" rel="noopener">Ensto USA<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">5952 Peachtree Industrial Blvd., Ste. 13, Norcross, GA 30071</div>
+          <div class="phone"><span class="pn">(404) 384-3183</span><span class="psrc">Phone source: <a href="https://www.globalspec.com/supplier/profile/EnstoUSA" target="_blank" rel="noopener">GlobalSpec supplier profile ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Grid product</span><span class="equip">Importer</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">overhead line hardware, terminal blocks and enclosures for distribution networks</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Milbank Manufacturing&quot;, &quot;p&quot;: &quot;(816) 483-5314&quot;, &quot;a&quot;: &quot;P.O. Box 419028, Kansas City, MO 64141&quot;, &quot;c&quot;: &quot;FTL (van, flatbed): meter sockets, meter mounting equipment and metered enclosures for utilities and contractors&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Milbank+Manufacturing+P.O.+Box+419028%2C+Kansas+City%2C+MO+64141&quot;}" data-search="milbank manufacturing p.o. box 419028, kansas city, mo 64141 ftl (van, flatbed): meter sockets, meter mounting equipment and metered enclosures for utilities and contractors grid product trade show exhibitor tier b " data-mode="ftl">
+        <fieldset class="tags" data-key="b101-milbank-manufacturing"><legend class="sr">Status of Milbank Manufacturing</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b101-5" aria-label="Copy Milbank Manufacturing">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Milbank+Manufacturing+P.O.+Box+419028%2C+Kansas+City%2C+MO+64141" target="_blank" rel="noopener">Milbank Manufacturing<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">P.O. Box 419028, Kansas City, MO 64141</div>
+          <div class="phone"><span class="pn">(816) 483-5314</span><span class="psrc">Phone source: <a href="https://www.aecdaily.com/s/9804/corporate" target="_blank" rel="noopener">AEC Daily company listing ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">van, flatbed</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">meter sockets, meter mounting equipment and metered enclosures for utilities and contractors</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+<section class="batch" id="batch-100">
+    <header class="bhead">
+      <div class="btitle">
+        <span class="bnum">Batch 100</span>
+        <h2>DC power systems and battery makers</h2>
+      </div>
+      <div class="bmeta">
+        <span class="status open">Open</span>
+        <span class="count">3 leads</span>
+        <button type="button" class="copy-batch" id="copybatch-100" data-batch="100">Copy batch</button>
+      </div>
+    </header>
+    <div class="tally" aria-label="Batch 100 status totals"><span class="tc new"><i aria-hidden="true"></i>New <b data-k="new">0</b></span><span class="tc active"><i aria-hidden="true"></i>Active <b data-k="active">0</b></span><span class="tc inactive"><i aria-hidden="true"></i>Inactive <b data-k="inactive">0</b></span><span class="tc deleted"><i aria-hidden="true"></i>Deleted <b data-k="deleted">0</b></span><span class="tc customer"><i aria-hidden="true"></i>Customer <b data-k="customer">0</b></span><span class="tc na"><i aria-hidden="true"></i>Other <b data-k="na">0</b></span><span class="tc none">Unmarked <b data-k="none">0</b></span><span class="tc mk watch" title="Watch list"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> Watch <b data-k="watch">0</b></span><span class="tc mk call" title="Call list"><span class="ic" aria-hidden="true">&#9742;&#65038;</span> Call <b data-k="call">0</b></span><span class="tc mk star" title="Attention"><span class="ic" aria-hidden="true">&#9873;&#65038;</span> <b data-k="star">0</b></span></div>
+    <p class="intro">Makers of the battery chargers, DC power systems and stationary batteries that sit in every substation control house and data center power room. Strongest evidence is listed first. Each company name links to a Google search of the name and address.</p>
+    <p class="flag"><span class="lbl">Load notes</span> Mostly palletized van freight, so expect a mix of full and partial loads. HindlePower had no main line in a directory, so its number comes from its own customer service page.</p>
+    <ul class="leads">
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;HindlePower, Inc.&quot;, &quot;p&quot;: &quot;(610) 330-9000&quot;, &quot;a&quot;: &quot;1075 Saint John St., Easton, PA 18042&quot;, &quot;c&quot;: &quot;FTL or LTL (van, flatbed): utility-grade battery chargers and custom DC power systems for substations and data centers&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=HindlePower%2C+Inc.+1075+Saint+John+St.%2C+Easton%2C+PA+18042&quot;}" data-search="hindlepower, inc. 1075 saint john st., easton, pa 18042 ftl or ltl (van, flatbed): utility-grade battery chargers and custom dc power systems for substations and data centers grid product trade show exhibitor tier b customerservice@hindlepowerinc.com (company site)" data-mode="both">
+        <fieldset class="tags" data-key="b100-hindlepower-inc"><legend class="sr">Status of HindlePower, Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b100-0" aria-label="Copy HindlePower, Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=HindlePower%2C+Inc.+1075+Saint+John+St.%2C+Easton%2C+PA+18042" target="_blank" rel="noopener">HindlePower, Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">1075 Saint John St., Easton, PA 18042</div>
+          <div class="phone"><span class="pn">(610) 330-9000</span><span class="psrc">Phone source: <a href="https://hindlepowerinc.com/contact-us/customer-service" target="_blank" rel="noopener">HindlePower customer service page ↗</a></span><span class="psrc">Contact: customerservice@hindlepowerinc.com (company site)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van, flatbed</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">utility-grade battery chargers and custom DC power systems for substations and data centers</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://exhibitors.datacenterworld.com/alphabetical.php" target="_blank" rel="noopener">Data Center World exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;HOPPECKE Batteries, Inc.&quot;, &quot;p&quot;: &quot;(856) 616-0032&quot;, &quot;a&quot;: &quot;2 Berry Dr., Hainesport, NJ 08036&quot;, &quot;c&quot;: &quot;FTL or LTL (van): nickel-cadmium and lead-acid stationary batteries, battery systems and chargers for substations&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=HOPPECKE+Batteries%2C+Inc.+2+Berry+Dr.%2C+Hainesport%2C+NJ+08036&quot;}" data-search="hoppecke batteries, inc. 2 berry dr., hainesport, nj 08036 ftl or ltl (van): nickel-cadmium and lead-acid stationary batteries, battery systems and chargers for substations grid product trade show exhibitor tier b " data-mode="both">
+        <fieldset class="tags" data-key="b100-hoppecke-batteries-inc"><legend class="sr">Status of HOPPECKE Batteries, Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b100-1" aria-label="Copy HOPPECKE Batteries, Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=HOPPECKE+Batteries%2C+Inc.+2+Berry+Dr.%2C+Hainesport%2C+NJ+08036" target="_blank" rel="noopener">HOPPECKE Batteries, Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">2 Berry Dr., Hainesport, NJ 08036</div>
+          <div class="phone"><span class="pn">(856) 616-0032</span><span class="psrc">Phone source: <a href="https://masstransitmag.com/rail/rail-vehicle-builders-components-accessories/company/10065884/hoppecke-batteries-inc" target="_blank" rel="noopener">Mass Transit buyer&#x27;s guide ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">nickel-cadmium and lead-acid stationary batteries, battery systems and chargers for substations</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;ASEA Power Systems (Newmar)&quot;, &quot;p&quot;: &quot;(714) 619-3450&quot;, &quot;a&quot;: &quot;Huntington Beach, CA (street not listed)&quot;, &quot;c&quot;: &quot;FTL or LTL (van): battery chargers, DC power systems, DC-DC converters and communication power racks&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=ASEA+Power+Systems+%28Newmar%29+Huntington+Beach%2C+CA+%28street+not+listed%29&quot;}" data-search="asea power systems (newmar) huntington beach, ca (street not listed) ftl or ltl (van): battery chargers, dc power systems, dc-dc converters and communication power racks trade show exhibitor tier b anthony lopeman (cmtc listing)" data-mode="both">
+        <fieldset class="tags" data-key="b100-asea-power-systems-newmar"><legend class="sr">Status of ASEA Power Systems (Newmar)</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b100-2" aria-label="Copy ASEA Power Systems (Newmar)">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=ASEA+Power+Systems+%28Newmar%29+Huntington+Beach%2C+CA+%28street+not+listed%29" target="_blank" rel="noopener">ASEA Power Systems (Newmar)<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">Huntington Beach, CA (street not listed)</div>
+          <div class="phone"><span class="pn">(714) 619-3450</span><span class="psrc">Phone source: <a href="https://www.cmtc.com/made-in-california-profile/asea-power-systems?hsLang=en" target="_blank" rel="noopener">CMTC Made in California profile ↗</a></span><span class="psrc">Contact: Anthony Lopeman (CMTC listing)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill both">FTL / LTL</span><span class="equip">van</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">battery chargers, DC power systems, DC-DC converters and communication power racks</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+<section class="batch" id="batch-99">
+    <header class="bhead">
+      <div class="btitle">
+        <span class="bnum">Batch 99</span>
+        <h2>backup power and transformer suppliers for data centers</h2>
+      </div>
+      <div class="bmeta">
+        <span class="status open">Open</span>
+        <span class="count">3 leads</span>
+        <button type="button" class="copy-batch" id="copybatch-99" data-batch="99">Copy batch</button>
+      </div>
+    </header>
+    <div class="tally" aria-label="Batch 99 status totals"><span class="tc new"><i aria-hidden="true"></i>New <b data-k="new">0</b></span><span class="tc active"><i aria-hidden="true"></i>Active <b data-k="active">0</b></span><span class="tc inactive"><i aria-hidden="true"></i>Inactive <b data-k="inactive">0</b></span><span class="tc deleted"><i aria-hidden="true"></i>Deleted <b data-k="deleted">0</b></span><span class="tc customer"><i aria-hidden="true"></i>Customer <b data-k="customer">0</b></span><span class="tc na"><i aria-hidden="true"></i>Other <b data-k="na">0</b></span><span class="tc none">Unmarked <b data-k="none">0</b></span><span class="tc mk watch" title="Watch list"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> Watch <b data-k="watch">0</b></span><span class="tc mk call" title="Call list"><span class="ic" aria-hidden="true">&#9742;&#65038;</span> Call <b data-k="call">0</b></span><span class="tc mk star" title="Attention"><span class="ic" aria-hidden="true">&#9873;&#65038;</span> <b data-k="star">0</b></span></div>
+    <p class="intro">A new generator plant tied to a data center deal, a distribution transformer maker selling into data centers, and a transformer dealer that ships substation units nationwide. Strongest evidence is listed first. Each company name links to a Google search of the name and address.</p>
+    <p class="flag"><span class="lbl">Load notes</span> Mesa&#x27;s generator sets and the larger transformers move on step decks and sometimes need permits, so quote the smaller units first. CORE Transformers gives only a toll-free line and its town (Seneca, SC) in public listings.</p>
+    <ul class="leads">
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;Mesa Power Solutions&quot;, &quot;p&quot;: &quot;(307) 286-8080&quot;, &quot;a&quot;: &quot;One Mesa Way, Evansville, WY&quot;, &quot;c&quot;: &quot;FTL (flatbed, step deck (generator sets)): natural gas generator sets for prime and standby power and microgrids, built at a new 220,000 sq ft plant&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=Mesa+Power+Solutions+One+Mesa+Way%2C+Evansville%2C+WY&quot;}" data-search="mesa power solutions one mesa way, evansville, wy ftl (flatbed, step deck (generator sets)): natural gas generator sets for prime and standby power and microgrids, built at a new 220,000 sq ft plant new plant (opened aug 2026) announced deal tier a shawn fisher (cheyenne leads listing)" data-mode="ftl">
+        <fieldset class="tags" data-key="b99-mesa-power-solutions"><legend class="sr">Status of Mesa Power Solutions</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b99-0" aria-label="Copy Mesa Power Solutions">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=Mesa+Power+Solutions+One+Mesa+Way%2C+Evansville%2C+WY" target="_blank" rel="noopener">Mesa Power Solutions<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">One Mesa Way, Evansville, WY</div>
+          <div class="phone"><span class="pn">(307) 286-8080</span><span class="psrc">Phone source: <a href="https://cheyenneleads.org/member/mesa-power-solutions/" target="_blank" rel="noopener">Cheyenne LEADS member directory ↗</a></span><span class="psrc">Contact: Shawn Fisher (Cheyenne LEADS listing)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">flatbed, step deck (generator sets)</span><span class="equip">New plant (opened Aug 2026)</span><span class="equip">Announced deal</span></div>
+          <p class="commodity">natural gas generator sets for prime and standby power and microgrids, built at a new 220,000 sq ft plant</p>
+          <p class="near"><span class="lbl">Tier A, documented</span> <a href="https://cowboystatedaily.com/2026/09/06/mesa-power-solutions-ramps-up-70m-casper-plant-amid-soaring-power-demand/" target="_blank" rel="noopener">Cowboy State Daily: $70M Evansville plant opens, partnered with Prometheus Hyperscale on a 1.2 GW data center (Sep 2026) ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;CORE Transformers&quot;, &quot;p&quot;: &quot;(888) 678-2673&quot;, &quot;a&quot;: &quot;Seneca, SC (street not listed)&quot;, &quot;c&quot;: &quot;FTL (flatbed, step deck): pad-mount and dry-type distribution transformers for data center, renewable and industrial jobs&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=CORE+Transformers+Seneca%2C+SC+%28street+not+listed%29&quot;}" data-search="core transformers seneca, sc (street not listed) ftl (flatbed, step deck): pad-mount and dry-type distribution transformers for data center, renewable and industrial jobs dc product line trade show exhibitor tier b " data-mode="ftl">
+        <fieldset class="tags" data-key="b99-core-transformers"><legend class="sr">Status of CORE Transformers</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b99-1" aria-label="Copy CORE Transformers">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=CORE+Transformers+Seneca%2C+SC+%28street+not+listed%29" target="_blank" rel="noopener">CORE Transformers<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">Seneca, SC (street not listed)</div>
+          <div class="phone"><span class="pn">(888) 678-2673</span><span class="psrc">Phone source: <a href="https://network.procore.com/p/core-transformers-seneca" target="_blank" rel="noopener">Procore network listing ↗</a></span><span class="psrc">Contact: none found</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">flatbed, step deck</span><span class="equip">DC product line</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">pad-mount and dry-type distribution transformers for data center, renewable and industrial jobs</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.microgridknowledge.com/commercial-industrial-microgrids/news/55393914/mission-critical-group-integrates-core-transformers-to-accelerate-power-infrastructure-offerings" target="_blank" rel="noopener">Microgrid Knowledge: Mission Critical Group takes in CORE Transformers for data center power; also a Data Center World exhibitor ↗</a></p>
+        </div>
+      </li>
+      <li class="lead" data-lead="{&quot;n&quot;: &quot;T &amp; R Electric Supply Company, Inc.&quot;, &quot;p&quot;: &quot;(605) 534-3555&quot;, &quot;a&quot;: &quot;308 SW 3rd St., Colman, SD 57017&quot;, &quot;c&quot;: &quot;FTL (flatbed, step deck, RGN): new and remanufactured distribution and substation transformers up to 20 MVA and 69 kV, sold, rented and delivered nationwide&quot;, &quot;u&quot;: &quot;https://www.google.com/search?q=T+%26+R+Electric+Supply+Company%2C+Inc.+308+SW+3rd+St.%2C+Colman%2C+SD+57017&quot;}" data-search="t &amp; r electric supply company, inc. 308 sw 3rd st., colman, sd 57017 ftl (flatbed, step deck, rgn): new and remanufactured distribution and substation transformers up to 20 mva and 69 kv, sold, rented and delivered nationwide grid product trade show exhibitor tier b brent nelson, sales (mmua listing)" data-mode="ftl">
+        <fieldset class="tags" data-key="b99-t-r-electric-supply-company-inc"><legend class="sr">Status of T &amp; R Electric Supply Company, Inc.</legend><label class="tg new"><input type="checkbox" value="new"><span><b>New</b></span></label><label class="tg active"><input type="checkbox" value="active"><span>Active</span></label><label class="tg watch" title="Active, and on the watch list"><input type="checkbox" value="watch" aria-label="Active, and on the watch list"><span>Active <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label><label class="tg deleted"><input type="checkbox" value="deleted"><span>Deleted</span></label><label class="tg inactive"><input type="checkbox" value="inactive"><span>Inactive</span></label><label class="tg call" title="Inactive, and on the call list"><input type="checkbox" value="call" aria-label="Inactive, and on the call list"><span>Inactive <span class="ic" aria-hidden="true">&#9742;&#65038;</span></span></label><label class="tg customer"><input type="checkbox" value="customer"><span><b>Customer</b></span></label><label class="tg na" title="FT, out of business or other"><input type="checkbox" value="na" aria-label="FT, out of business or other"><span>Other</span></label><label class="tg star" title="Needs extra attention"><input type="checkbox" value="star" aria-label="Needs extra attention"><span><span class="ic" aria-hidden="true">&#9873;&#65038;</span></span></label></fieldset>
+        <div class="who">
+          <div class="nameline">
+            <button type="button" class="copy" id="copy-b99-2" aria-label="Copy T &amp; R Electric Supply Company, Inc.">Copy</button>
+            <a class="name" href="https://www.google.com/search?q=T+%26+R+Electric+Supply+Company%2C+Inc.+308+SW+3rd+St.%2C+Colman%2C+SD+57017" target="_blank" rel="noopener">T &amp; R Electric Supply Company, Inc.<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="addr">308 SW 3rd St., Colman, SD 57017</div>
+          <div class="phone"><span class="pn">(605) 534-3555</span><span class="psrc">Phone source: <a href="https://www.mmua.org/vendor-directory/t-and-r-electric-supply-company-inc" target="_blank" rel="noopener">MMUA vendor directory ↗</a></span><span class="psrc">Contact: Brent Nelson, Sales (MMUA listing)</span></div>
+        </div>
+        <div class="what">
+          <div class="modes"><span class="pill ftl">FTL</span><span class="equip">flatbed, step deck, RGN</span><span class="equip">Grid product</span><span class="equip">Trade show exhibitor</span></div>
+          <p class="commodity">new and remanufactured distribution and substation transformers up to 20 MVA and 69 kV, sold, rented and delivered nationwide</p>
+          <p class="near"><span class="lbl">Tier B, product fit</span> <a href="https://www.kokoquest.com/tradeshows/distributech-2026" target="_blank" rel="noopener">DistribuTECH 2026 exhibitor list ↗</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <p class="empty" id="none" hidden>No leads match that filter.</p>
+
+  <p class="foot">Every copy is one row per company with four cells, left to right: company (a clickable link to its Google search), phone (left blank when there is none), address, commodity. "Copy batch" copies one row for each lead showing in that batch, with no header row, so it pastes straight under your existing columns.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  var toast = document.getElementById("toast"), tt;
+  function say(msg) { toast.textContent = msg; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, 1600); }
+
+  function copyEvent(text, html) {
+    var ok = false;
+    function onCopy(ev) { ev.preventDefault(); ev.clipboardData.setData("text/plain", text); if (html) ev.clipboardData.setData("text/html", html); ok = true; }
+    document.addEventListener("copy", onCopy);
+    try { document.execCommand("copy"); } catch (e) {}
+    document.removeEventListener("copy", onCopy);
+    return ok;
+  }
+  function textareaCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copy(text, html, btn, label) {
+    function done() {
+      var old = btn.textContent; btn.textContent = "Copied"; btn.classList.add("copied");
+      setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1400);
+      say(label);
+    }
+    function fallback() {
+      if (copyEvent(text, html) || textareaCopy(text)) done();
+      else say("Copy was blocked. Select the text and copy it by hand.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  function cell(x) { return String(x || "").replace(/[\t\r\n]+/g, " ").trim(); }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function xq(x) { return '"' + x.replace(/"/g, '""') + '"'; }
+  function nameCell(d) {
+    var n = cell(d.n);
+    if (!d.u || d.u.length > 250) return n;
+    return "=HYPERLINK(" + xq(d.u) + "," + xq(n) + ")";
+  }
+  function asRow(d) { return [nameCell(d), cell(d.p), cell(d.a), cell(d.c)].join("\t"); }
+  function asTr(d) {
+    var n = esc(cell(d.n));
+    if (d.u) n = '<a href="' + esc(d.u) + '">' + n + "</a>";
+    return "<tr><td>" + n + "</td><td>" + esc(cell(d.p)) + "</td><td>" + esc(cell(d.a)) + "</td><td>" + esc(cell(d.c)) + "</td></tr>";
+  }
+  function asTable(trs) { return '<meta charset="utf-8"><table style="font-family:Aptos Narrow,Calibri,Arial,sans-serif;font-size:11pt">' + trs.join("") + "</table>"; }
+  document.querySelectorAll("button.copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = JSON.parse(b.closest(".lead").dataset.lead);
+      copy(asRow(d), null, b, "Copied " + d.n);
+    });
+  });
+  document.querySelectorAll("button.copy-batch[data-batch]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sec = document.getElementById("batch-" + b.dataset.batch);
+      var rows = [], trs = [];
+      sec.querySelectorAll(".lead:not([hidden])").forEach(function (li) {
+        var d = JSON.parse(li.dataset.lead); rows.push(asRow(d)); trs.push(asTr(d));
+      });
+      copy(rows.join("\r\n") + "\r\n", null, b, "Copied " + rows.length + " leads from Batch " + b.dataset.batch);
+    });
+  });
+
+  /* Prospect status: one per lead, shared through the page's database when available. */
+  var KINDS = ["new", "active", "watch", "deleted", "inactive", "call", "customer", "na", "star"];
+  /* Active+eye counts as Active, Inactive+phone as Inactive; the icons are extra markers. */
+  var AS = { watch: "active", call: "inactive" };
+  function statusOf(l) { var o = []; (l || []).forEach(function (x) { if (x === "star") return; x = AS[x] || x; if (o.indexOf(x) === -1) o.push(x); }); return o; }
+  var state = {}, col = null, shared = false, chains = {};
+  var sync = document.getElementById("sync");
+  function tallyInto(el, keys) {
+    var c = { new: 0, active: 0, inactive: 0, deleted: 0, customer: 0, na: 0 }, none = 0, star = 0, mk = { watch: 0, call: 0 };
+    keys.forEach(function (k) { var a = state[k] || [], l = statusOf(a); if (a.indexOf("star") !== -1) star++; if (a.indexOf("watch") !== -1) mk.watch++; if (a.indexOf("call") !== -1) mk.call++; if (!l.length) none++; l.forEach(function (s) { if (c.hasOwnProperty(s)) c[s] += 1 / l.length; }); });
+    el.querySelectorAll("[data-k]").forEach(function (n) { n.textContent = n.dataset.k === "none" ? none : n.dataset.k === "star" ? star : mk.hasOwnProperty(n.dataset.k) ? mk[n.dataset.k] : fmtN(c[n.dataset.k]); });
+  }
+  function norm(v) { var l = Array.isArray(v) ? v : (v ? [v] : []); return l.filter(function (x) { return KINDS.indexOf(x) !== -1; }); }
+  function fmtN(x) { return String(Math.round(x * 100) / 100); }
+  function render() {
+    document.querySelectorAll(".tags").forEach(function (fs) {
+      var l = state[fs.dataset.key] || [];
+      fs.querySelectorAll("input").forEach(function (i) { i.checked = l.indexOf(i.value) !== -1; });
+    });
+    var all = [];
+    document.querySelectorAll(".batch").forEach(function (sec) {
+      var keys = Array.prototype.map.call(sec.querySelectorAll(".tags"), function (fs) { return fs.dataset.key; });
+      all = all.concat(keys);
+      tallyInto(sec.querySelector(".tally"), keys);
+    });
+    tallyInto(document.getElementById("tally-all"), all);
+    var left = all.filter(function (k) { return !statusOf(state[k]).length; }).length;
+    document.querySelectorAll(".bulk button").forEach(function (b) { b.disabled = false; });
+    document.getElementById("bulkhint").textContent = "Each button copies one Excel row per lead." + (left > 0 ? " " + left + " still unmarked." : "");
+  }
+  function saveLocal() { try { localStorage.setItem("leadstatus", JSON.stringify(state)); } catch (e) {} }
+  function write(key, s) {
+    if (!shared) { saveLocal(); return; }
+    var ref = col.doc(key);
+    chains[key] = (chains[key] || Promise.resolve()).then(function () {
+      return s.length ? ref.set({ s: s }) : ref.delete();
+    }).catch(function () { say("That checkmark didn't save. Check your connection and try again."); });
+  }
+  document.querySelectorAll(".bulk button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var kind = b.dataset.kind, rows = [];
+      document.querySelectorAll(".lead").forEach(function (li) {
+        var key = li.querySelector(".tags").dataset.key;
+        if ((state[key] || []).indexOf(kind) !== -1) rows.push(asRow(JSON.parse(li.dataset.lead)));
+      });
+      var WORD = { customer: ["Customer", " customer"], deleted: ["Deleted", " deleted"], watch: ["for the watch list", " watch-list"], call: ["for the call list", " call-list"] }[kind];
+      if (!rows.length) { say("No leads are marked " + WORD[0] + "."); return; }
+      copy(rows.join("\r\n") + "\r\n", null, b, "Copied " + rows.length + WORD[1] + (rows.length === 1 ? " lead" : " leads"));
+    });
+  });
+  document.querySelectorAll(".tags input").forEach(function (i) {
+    i.addEventListener("change", function () {
+      var key = i.closest(".tags").dataset.key;
+      var l = Array.prototype.filter.call(i.closest(".tags").querySelectorAll("input"), function (x) { return x.checked; }).map(function (x) { return x.value; });
+      if (l.length) state[key] = l; else delete state[key];
+      render(); write(key, l);
+    });
+  });
+  try { var raw = JSON.parse(localStorage.getItem("leadstatus") || "{}") || {}; state = {}; Object.keys(raw).forEach(function (k) { var l = norm(raw[k]); if (l.length) state[k] = l; }); } catch (e) { state = {}; }
+  render();
+  sync.textContent = "Checkmarks save in this browser, and in every browser where Sync (bottom right) is on.";
+  if (window.claude && window.claude.use) {
+    window.claude.use("db").then(function (db) {
+      if (!db) return;
+      col = db.collection("leadstatus");
+      var timer = setTimeout(function () { sync.textContent = "Can't reach saved checkmarks yet. Showing what this browser last saw."; }, 10000);
+      col.onSnapshot(function (snap) {
+        if (!snap.metadata || !snap.metadata.fromCache) clearTimeout(timer);
+        shared = true;
+        var next = {};
+        snap.docs.forEach(function (d) { var v = d.data(); var l = norm(v && v.s); if (l.length) next[d.id] = l; });
+        state = next; render();
+        sync.textContent = "Checkmarks save automatically and show for anyone you share this page with.";
+      }, function () {
+        clearTimeout(timer); shared = false;
+        sync.textContent = "Saved checkmarks couldn't load, so changes are kept in this browser only.";
+      });
+    }, function () {});
+  }
+
+  var q = document.getElementById("q"), none = document.getElementById("none");
+  var show = document.getElementById("show");
+  function applyFilter() {
+    var t = q.value.trim().toLowerCase(), m = show.value, shown = 0;
+    document.querySelectorAll(".lead").forEach(function (li) {
+      var a = state[li.querySelector(".tags").dataset.key] || [];
+      var hit = (!t || li.dataset.search.indexOf(t) !== -1) && (!m || (m === "none" ? !statusOf(a).length : a.indexOf(m) !== -1));
+      li.hidden = !hit; if (hit) shown++;
+    });
+    document.querySelectorAll(".batch").forEach(function (sec) {
+      sec.hidden = !sec.querySelector(".lead:not([hidden])");
+    });
+    none.hidden = shown > 0;
+  }
+  q.addEventListener("input", applyFilter); show.addEventListener("change", applyFilter);
+})();
+</script>
+
+<script src="sync.js"></script>
+<script id="notejs">(function(){var K="leadnotes",notes={},col=null,timers={};
+function load(){try{notes=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){notes={}}}
+function save(){try{localStorage.setItem(K,JSON.stringify(notes))}catch(e){}}
+load();
+var boxes=[];
+document.querySelectorAll(".lead").forEach(function(li){var f=li.querySelector(".tags");if(!f)return;var key=f.dataset.key,star=f.querySelector('input[value="star"]');
+ var d=document.createElement("div");d.className="note";var id="note-"+key;
+ d.innerHTML='<label for="'+id+'">* Attention note</label><textarea id="'+id+'" rows="2" placeholder="Why does this lead need attention?"></textarea><span class="ns"></span>';
+ li.appendChild(d);var ta=d.querySelector("textarea"),ns=d.querySelector(".ns");
+ function vis(){d.hidden=!((star&&star.checked)||(notes[key]||"").trim())}
+ ta.addEventListener("input",function(){var v=ta.value;if(v.trim())notes[key]=v;else delete notes[key];ns.textContent="Saving…";clearTimeout(timers[key]);timers[key]=setTimeout(function(){if(col){(v.trim()?col.doc(key).set({t:v}):col.doc(key).delete()).then(function(){ns.textContent="Saved"},function(){ns.textContent="Not saved. Check your connection."})}else{save();ns.textContent="Saved"}},500)});
+ if(star)star.addEventListener("change",function(){vis();if(star.checked&&!ta.value)ta.focus()});
+ boxes.push({key:key,ta:ta,vis:vis});});
+function fill(){boxes.forEach(function(b){if(document.activeElement!==b.ta)b.ta.value=notes[b.key]||"";b.vis()})}
+fill();setInterval(function(){boxes.forEach(function(b){b.vis()})},1500);
+addEventListener("storage",function(e){if(e.key===K&&!col){load();fill()}});
+if(window.claude&&window.claude.use){window.claude.use("db").then(function(db){if(!db)return;var c=db.collection("leadnotes");c.onSnapshot(function(snap){col=c;var n={};snap.docs.forEach(function(d){var v=d.data();if(v&&v.t)n[d.id]=v.t});notes=n;fill()},function(){col=null})},function(){})}
+})();</script>
+<script id="dbjs">(function(){var K="sheetdb";function get(){try{return JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){return{}}}
+function sync(){var s=get();document.querySelectorAll("input.dbchk").forEach(function(c){c.checked=!!s[c.dataset.b];c.parentNode.classList.toggle("on",c.checked)});var n=document.getElementById("dbcount");if(n){var t=document.querySelectorAll("input.dbchk"),k=0;t.forEach(function(c){if(c.checked)k++});n.textContent=k+" of "+t.length}}
+document.addEventListener("change",function(e){var c=e.target;if(!c.classList||!c.classList.contains("dbchk"))return;var s=get();if(c.checked)s[c.dataset.b]=Date.now();else delete s[c.dataset.b];try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}sync()});
+sync();addEventListener("storage",sync);addEventListener("pageshow",sync);addEventListener("focus",sync)})();</script></body></html>
